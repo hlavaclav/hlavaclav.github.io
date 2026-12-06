@@ -1,172 +1,346 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Svatební stránky Václava a Hanky, 21.–22. května 2027 v Paběnickém mlýně.">
-    <title>VHeselka | Václav &amp; Hanka | 21.–22. května 2027</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Václav a Hanka, 22. 5. 2027</title>
+<meta name="description" content="Svatba Václava a Hanky, sobota 22. května 2027, Paběnický mlýn.">
+<meta name="theme-color" content="#FDFBF8">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{
+  --bg:#FDFBF8;
+  --ink:#2B2A28;
+  --muted:#736C65;
+  --line:#DAD3C9;
+  --accent:#9C5A3C;
+  --font:"Jost", "Futura", "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-weight:300;font-size:clamp(1rem,.96rem + .2vw,1.1rem);line-height:1.55;letter-spacing:.01em;text-align:center;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,li{margin:0;padding:0;font-weight:inherit}
+ul{list-style:none}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.25em;text-decoration-thickness:1px}
+a:hover{color:var(--accent);text-decoration-color:var(--accent)}
+:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
+
+main{padding:0 1.5rem}
+.col{max-width:28rem;margin:0 auto}
+.muted{color:var(--muted)}
+
+/* hero */
+.hero{min-height:88svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:4rem}
+.hero .small{color:var(--muted);font-size:1rem;margin-bottom:2.2rem}
+.hero h1{font-size:clamp(2.6rem,1.8rem + 3.2vw,4.2rem);line-height:1.08;font-weight:300}
+.hero h1 .amp{display:block;color:var(--accent);font-size:.45em;line-height:1.6}
+.hero .date{margin-top:2.2rem;font-size:1.25rem}
+.hero .place{color:var(--muted)}
+
+/* connecting line */
+.line{position:relative;width:1px;height:clamp(5.5rem,16vh,9rem);margin:2.5rem auto;background:var(--line);transform-origin:top}
+.line::after{content:"";position:absolute;left:50%;bottom:-3px;width:5px;height:5px;border-radius:50%;background:var(--accent);translate:-50% 0}
+@media (prefers-reduced-motion:no-preference){
+  .js .line{transform:scaleY(0);transition:transform 1.1s cubic-bezier(.3,.6,.2,1)}
+  .js .line::after{opacity:0;transition:opacity .4s .9s}
+  .js .line.on{transform:scaleY(1)}
+  .js .line.on::after{opacity:1}
+}
+
+/* sections */
+section h2{font-size:clamp(1.3rem,1.15rem + .5vw,1.55rem);font-weight:400;margin-bottom:1.1rem}
+section .lead{margin-bottom:1.6rem}
+.days li{padding:.25rem 0}
+.days .d{color:var(--accent);margin-right:.4em}
+b,strong,.rows .k,summary{font-weight:400}
+
+/* expandable */
+.acc{margin-top:1.8rem;text-align:left}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:center;align-items:baseline;gap:.6rem;padding:.9rem 0;text-align:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:1.1em;line-height:1;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+summary:hover{color:var(--accent)}
+.body{padding:0 0 1.3rem;text-align:center;color:var(--muted)}
+.body p + p{margin-top:.6em}
+.rows li{padding:.2rem 0}
+.rows .k{color:var(--ink)}
+
+/* story */
+.story li{padding:.55rem 0}
+.story .k{display:block;color:var(--accent);font-size:.95rem}
+
+/* footer */
+footer{padding:0 1.5rem 6rem}
+footer .sign{font-size:1.4rem;margin-bottom:1rem}
+footer p{color:var(--muted)}
+
+/* --- v2: teplý minimalismus --- */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.05;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero{min-height:100svh;padding-top:3rem}
+.hero h1{font-size:clamp(3rem,2rem + 4.4vw,5.6rem);letter-spacing:-.01em;line-height:1}
+.hero h1 .amp{font-size:.32em;line-height:2.4}
+.portrait{margin:2.6rem auto 0;width:clamp(120px,14vw,170px)}
+.portrait img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(1) contrast(1.05);display:block}
+.hero .date{margin-top:2rem}
+
+/* víkend na lince */
+.spine{position:relative;list-style:none;margin:.4rem auto 0;padding:.4rem 0;max-width:24rem}
+.spine::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
+.spine li{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;padding:.9rem 0;align-items:center}
+.spine li::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1px var(--muted);translate:-50% -50%}
+.spine li.main::after{background:var(--accent);box-shadow:none;width:9px;height:9px}
+.spine .d{text-align:right;color:var(--muted)}
+.spine .main .d{color:var(--accent)}
+.spine .t{text-align:left}
+@media (max-width:480px){.spine li{gap:1.6rem}.spine{font-size:.96rem}}
+
+/* --- v3: typografický minimalismus --- */
+:root{--italic:"Instrument Serif", "EB Garamond", Georgia, serif}
+.hero .small{letter-spacing:.14em;font-size:.82rem}
+.hero h1{font-weight:300;letter-spacing:-.025em;font-size:clamp(3.2rem,2rem + 5vw,6.4rem);line-height:.95}
+.hero h1 .nm{display:block}
+.hero h1 .amp{display:block;font-family:var(--italic);font-style:italic;font-weight:400;letter-spacing:0;color:var(--accent);font-size:.55em;line-height:1.25}
+section h2{font-size:.86rem;font-weight:400;letter-spacing:.14em;color:var(--muted);margin-bottom:1.4rem}
+section .lead{font-size:clamp(1.25rem,1.05rem + .8vw,1.6rem);font-weight:300;line-height:1.45;letter-spacing:-.005em}
+.spine .d{font-family:var(--italic);font-style:italic;font-size:1.25em;letter-spacing:0}
+footer .sign{font-weight:300;font-size:clamp(1.8rem,1.4rem + 1.6vw,2.6rem);letter-spacing:-.02em}
+footer .sign .it{font-family:var(--italic);font-style:italic;color:var(--accent);letter-spacing:0}
+@media (prefers-reduced-motion:no-preference){
+  .hero h1 .nm{animation:breathe 2.4s cubic-bezier(.2,.7,.2,1) both}
+  .hero h1 .amp{animation:fade 1.6s .9s both}
+  @keyframes breathe{from{letter-spacing:.12em;opacity:0}to{letter-spacing:-.025em;opacity:1}}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+}
+
+/* hustší řádkování */
+section .lead{margin-bottom:1.1rem;line-height:1.35}
+.body{line-height:1.5}
+footer .sign{color:var(--ink)}
+
+/* jemná výměna jmen za přezdívky */
+.hero h1 .nm{display:grid;justify-items:center}
+.hero h1 .w{grid-area:1/1}
+.hero h1 .alt{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .hero h1 .w:not(.alt){animation:nameA 12s 3.5s ease-in-out infinite}
+  .hero h1 .alt{animation:nameB 12s 3.5s ease-in-out infinite}
+  @keyframes nameA{0%,38%{opacity:1;filter:none}50%,88%{opacity:0;filter:blur(3px)}100%{opacity:1;filter:none}}
+  @keyframes nameB{0%,38%{opacity:0;filter:blur(3px)}50%,88%{opacity:1;filter:none}100%{opacity:0;filter:blur(3px)}}
+}
+
+/* rozbalovačky bez celých linek: krátká čárka mezi položkami */
+.acc{margin-top:1.4rem}
+details,details:last-child{border:0}
+details + details::before{content:"";display:block;width:22px;height:1px;background:var(--line);margin:0 auto}
+summary{padding:.75rem 0}
+.body{padding-bottom:1rem}
+
+/* + mimo osu, aby bylo slovo opticky na středu */
+summary{display:block}
+summary::after{content:none}
+summary .lbl{position:relative;display:inline-block}
+summary .lbl::after{content:"+";position:absolute;left:100%;top:50%;margin-left:.55em;translate:0 -50%;color:var(--accent);font-size:1.05em;line-height:1;transition:transform .25s}
+details[open] summary .lbl::after{transform:rotate(45deg)}
+
+/* fotka až na konci, nad „těšíme se na vás“ */
+.portrait--end{margin:0 auto 3rem;width:clamp(200px,24vw,300px)}
+.hero .date{margin-top:2.6rem}
+
+/* kratší úvod: linka je vidět hned na první obrazovce */
+.hero{min-height:76svh}
+.hero + .line{margin-top:0}
+
+.cta{display:inline-block;margin:.2rem 0 1rem;padding:.55rem 1.4rem;border:1px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:400;transition:background .2s,color .2s}
+.cta:hover{background:var(--ink);color:var(--bg)}
+.tbd{color:var(--accent)}
+.note{margin-top:1rem;font-size:.95rem}
+
+section .cta{margin:1rem 0 1.4rem}
+section b{font-weight:400;color:var(--ink)}
+
+footer .vh{margin-top:1.4rem;font-weight:300;color:var(--ink);font-size:1.7rem}
+footer .vh i{font-family:var(--italic);font-style:italic;font-weight:400;color:var(--accent)}
+
+/* bez rámečku po kliknutí; klávesnice dostane podtržení */
+summary:focus{outline:none}
+summary:focus-visible .lbl{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.3em}
+
+.rules{list-style:none;margin:0 auto;padding:0;max-width:26rem}
+.rules li{padding:.55rem 0}
+.rules li + li::before{content:"";display:block;width:6px;height:6px;border-radius:50%;background:var(--line);margin:0 auto .9rem}
+
+.story{max-width:26rem;margin:0 auto}
+.story li{padding:.7rem 0;color:var(--ink)}
+
+/* barevné fotky na konci, střídání jako jména nahoře */
+.portrait img{filter:none}
+.slides{display:grid}
+.slides img{grid-area:1/1;opacity:0;filter:blur(3px);transition:opacity 1.6s ease-in-out,filter 1.6s ease-in-out}
+.slides img.on{opacity:1;filter:none}
+</style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-    <div class="soft-background" aria-hidden="true"></div>
+<main>
 
-    <header>
-        <nav class="site-nav" aria-label="Hlavní navigace">
-            <a class="logo" href="#home" aria-label="VHeselka, Václav a Hanka">
-                <span class="brand-vh">VH</span><span class="brand-rest">eselka</span>
-            </a>
-            <ul class="nav-menu">
-                <li><a href="#home">Úvod</a></li>
-                <li><a href="#details">Informace</a></li>
-                <li><a href="#program">Program</a></li>
-                <li><a href="#rsvp">Potvrzení účasti</a></li>
-            </ul>
-        </nav>
-    </header>
+<header class="hero">
+  <p class="small">svatba</p>
+  <h1 aria-label="Václav a Hanka, doma Abe a Hadka"><span class="nm" aria-hidden="true"><span class="w">václav</span><span class="w alt">abe</span></span> <span class="amp" aria-hidden="true">a</span> <span class="nm" aria-hidden="true"><span class="w">hanka</span><span class="w alt">hadka</span></span></h1>
+  <p class="date">sobota 22. května 2027</p>
+  <p class="place">Paběnický mlýn u Kutné Hory</p>
+</header>
 
-    <main>
-        <section id="home" class="hero">
-            <svg class="botanical botanical-left" viewBox="0 0 180 360" role="img" aria-label="Jemná ilustrace lučních květin">
-                <path d="M98 350C83 274 90 174 113 42" />
-                <path d="M102 273C72 249 56 217 52 183M101 229c28-27 46-57 48-91M108 160c-25-22-39-48-42-77M112 103c19-18 29-38 31-59" />
-                <circle cx="51" cy="181" r="9" /><circle cx="149" cy="137" r="8" />
-                <circle cx="67" cy="26" r="7" /><circle cx="143" cy="43" r="6" />
-            </svg>
-            <svg class="botanical botanical-right" viewBox="0 0 180 360" role="img" aria-label="Jemná ilustrace lučních květin">
-                <path d="M83 350c18-77 9-176-14-308" />
-                <path d="M79 274c30-25 46-57 49-91M80 231c-28-27-46-57-48-91M73 159c25-22 39-48 42-77M68 103C49 85 39 65 37 44" />
-                <circle cx="130" cy="183" r="9" /><circle cx="32" cy="138" r="8" />
-                <circle cx="113" cy="27" r="7" /><circle cx="37" cy="43" r="6" />
-            </svg>
-            <div class="hero-content reveal">
-                <p class="hero-brand" aria-label="VHeselka">
-                    <span class="brand-vh">VH</span><span class="brand-rest">eselka</span>
-                </p>
-                <h1>Václav <em>&amp;</em> Hanka</h1>
-                <div class="elegant-line" aria-hidden="true"></div>
-                <p class="wedding-date">21.–22. května 2027</p>
-                <p class="hero-description">Budeme rádi, když tento svatební víkend strávíte s námi.</p>
-                <div class="hero-actions">
-                    <a class="button button-primary" href="#rsvp">Potvrdit účast</a>
-                    <a class="button button-text" href="#details">Zjistit více <span aria-hidden="true">↓</span></a>
-                </div>
-            </div>
-        </section>
+<div class="line" aria-hidden="true"></div>
 
-        <section id="details" class="details section">
-            <div class="section-heading reveal">
-                <p class="eyebrow">Těšíme se na vás</p>
-                <h2>Svatební víkend</h2>
-                <p>Čekají nás dva dny v krásném prostředí Paběnického mlýna.</p>
-            </div>
+<section class="col" aria-labelledby="t-pozvani">
+  <h2 id="t-pozvani">pozvání</h2>
+  <p class="lead">Budeme rádi, když svatební víkend strávíte s námi.</p>
+  <p>Prosíme, dejte nám <b>do konce ledna</b> vědět, jestli přijedete.</p>
+  <!-- ODKAZ: sem vložte veřejný odkaz na Notion formulář -->
+  <p><a class="cta" href="#FORMULAR" target="_blank" rel="noopener">potvrdit účast</a></p>
+  <p class="muted">Uložit do <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Svatba%20V%C3%A1clava%20a%20Hanky&amp;dates=20270522/20270524&amp;location=Pab%C4%9Bnick%C3%BD%20ml%C3%BDn&amp;details=Ob%C5%99ad%20a%20oslava%20v%20sobotu%2C%20v%20ned%C4%9Bli%20spole%C4%8Dn%C3%A1%20sn%C3%ADda%C5%88e.%20V%C3%ADce%20na%20https%3A%2F%2Fvheselka.cz" target="_blank" rel="noopener">Google Kalendáře</a> nebo <a href="vheselka.ics" download="svatba-vaclav-hanka.ics">Apple / Outlook</a></p>
+</section>
 
-            <div class="details-grid">
-                <article class="detail-card reveal">
-                    <span class="detail-number">01</span>
-                    <p class="detail-label">Pátek</p>
-                    <h3>Svatební obřad</h3>
-                    <p>21. května 2027</p>
-                </article>
-                <article class="detail-card detail-card-featured reveal">
-                    <span class="detail-number">02</span>
-                    <p class="detail-label">Místo</p>
-                    <h3>Paběnický mlýn</h3>
-                    <p>místo našeho společného víkendu</p>
-                    <a href="https://www.google.com/maps/search/?api=1&query=Paběnický+mlýn" target="_blank" rel="noopener noreferrer">Otevřít mapu <span aria-hidden="true">↗</span></a>
-                </article>
-                <article class="detail-card reveal">
-                    <span class="detail-number">03</span>
-                    <p class="detail-label">Sobota</p>
-                    <h3>Pokračování oslavy</h3>
-                    <p>22. května 2027</p>
-                </article>
-            </div>
+<div class="line" aria-hidden="true"></div>
 
-            <div class="gift-note reveal">
-                <span class="gift-icon" aria-hidden="true">✳</span>
-                <div>
-                    <h3>Malé přání</h3>
-                    <p>Místo darů budeme rádi za příspěvek na naši svatbu.</p>
-                </div>
-            </div>
-        </section>
+<section class="col" aria-labelledby="t-vikend">
+  <h2 id="t-vikend">víkend</h2>
+  <ol class="spine">
+    <li><span class="d">pátek</span><span class="t">přípravy a oheň</span></li>
+    <li class="main"><span class="d">sobota</span><span class="t">obřad, oslava a přespání</span></li>
+    <li><span class="d">neděle</span><span class="t">snídaně a rozloučení</span></li>
+  </ol>
+  <div class="acc">
+    <details>
+      <summary><span class="lbl">program</span></summary>
+      <div class="body">
+        <ul class="rows">
+          <li><span class="k">pátek odpoledne</span> · přípravy pro ty, kdo chtějí pomoct</li>
+          <li><span class="k">pátek večer</span> · opékání u ohně</li>
+          <li><span class="k">sobota</span> · obřad, hostina a oslava (časy doplníme)</li>
+          <li><span class="k">sobota 22:00</span> · zábava se přesouvá dovnitř</li>
+          <li><span class="k">neděle ráno</span> · společná snídaně</li>
+          <li><span class="k">neděle dopoledne</span> · úklid a rozloučení</li>
+        </ul>
+      </div>
+    </details>
+    <details>
+      <summary><span class="lbl">místo</span></summary>
+      <div class="body">
+        <p>Paběnický mlýn, Paběnice u Čáslavi, asi 20 minut od Kutné Hory.</p>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Paběnický+mlýn" target="_blank" rel="noopener">Otevřít mapu</a></p>
+      </div>
+    </details>
+  </div>
+</section>
 
-        <section id="program" class="program section">
-            <div class="section-heading reveal">
-                <p class="eyebrow">Poznamenejte si</p>
-                <h2>Termín</h2>
-                <p>Podrobnosti programu a přesné časy ještě doplníme.</p>
-            </div>
-            <div class="program-list">
-                <div class="program-item reveal">
-                    <time datetime="2027-05-21">21. 5.</time>
-                    <div>
-                        <h3>Svatební obřad</h3>
-                        <p>Paběnický mlýn</p>
-                    </div>
-                    <span aria-hidden="true">→</span>
-                </div>
-                <div class="program-item reveal">
-                    <time datetime="2027-05-22">22. 5.</time>
-                    <div>
-                        <h3>Společný svatební víkend</h3>
-                        <p>Paběnický mlýn</p>
-                    </div>
-                    <span aria-hidden="true">→</span>
-                </div>
-            </div>
-        </section>
+<div class="line" aria-hidden="true"></div>
 
-        <section id="rsvp" class="rsvp section">
-            <div class="section-heading reveal">
-                <p class="eyebrow">Dejte nám vědět</p>
-                <h2>Potvrzení účasti</h2>
-                <p>Prosíme o odpověď, ať víme, s kým můžeme během svatebního víkendu počítat.</p>
-            </div>
-            <form class="rsvp-form reveal" id="rsvp-form" novalidate>
-                <label>
-                    Jméno a příjmení
-                    <input type="text" name="name" autocomplete="name" placeholder="Jak se jmenujete?" required>
-                </label>
-                <label>
-                    E-mail
-                    <input type="email" name="email" autocomplete="email" placeholder="kam vám můžeme napsat?" required>
-                </label>
-                <fieldset class="radio-group">
-                    <legend>Zúčastníte se?</legend>
-                    <label><input type="radio" name="attendance" value="yes" required> Ano, ráda / rád přijdu</label>
-                    <label><input type="radio" name="attendance" value="no"> Bohužel se nezúčastním</label>
-                </fieldset>
-                <label>
-                    Počet osob
-                    <select name="guests">
-                        <option value="1">1 osoba</option>
-                        <option value="2">2 osoby</option>
-                        <option value="3">3 osoby</option>
-                        <option value="4">4 osoby</option>
-                    </select>
-                </label>
-                <label>
-                    Vzkaz nebo informace pro nás
-                    <textarea name="message" placeholder="Alergie, stravování nebo cokoli, co bychom měli vědět..." rows="4"></textarea>
-                </label>
-                <button type="submit" class="button button-primary submit-button">Odeslat odpověď</button>
-                <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-            </form>
-        </section>
-    </main>
+<section class="col" aria-labelledby="t-typy">
+  <h2 id="t-typy">na jak dlouho?</h2>
+  <p class="lead muted">Jakkoli to bude, budeme rádi. Vyberete ve formuláři.</p>
+  <div class="acc">
+    <details>
+      <summary><span class="lbl">od pátku</span></summary>
+      <div class="body"><p>Přijedu už v pátek, pomůžu s přípravami a večer budu opékat u ohně.</p></div>
+    </details>
+    <details>
+      <summary><span class="lbl">sobota s přespáním</span></summary>
+      <div class="body"><p>Přijedu na sobotu, přespím a ráno možná pomůžu něco uklidit. Takhle to plánuje většina z vás.</p></div>
+    </details>
+    <details>
+      <summary><span class="lbl">jen na sobotu</span></summary>
+      <div class="body"><p>Přijedu na obřad, dobře se najím a pojedu domů. I to je úplně v pořádku.</p></div>
+    </details>
+  </div>
+</section>
 
-    <footer>
-        <div class="footer-content">
-            <div class="footer-logo"><span class="brand-vh">VH</span><span class="brand-rest">eselka</span></div>
-            <p class="footer-date">21.–22. května 2027 · Paběnický mlýn</p>
-            <p class="footer-contact">Máte otázky? <a href="mailto:hla.vac.lav@seznam.cz">hla.vac.lav@seznam.cz</a> · <a href="tel:+420728760189">728 760 189</a></p>
-        </div>
-    </footer>
+<div class="line" aria-hidden="true"></div>
 
-    <script src="script.js"></script>
+<section class="col" aria-labelledby="t-hodnoty">
+  <h2 id="t-hodnoty">na čem nám záleží a na čem ne</h2>
+  <div class="acc">
+    <details>
+      <summary><span class="lbl">pravidla mlýna</span></summary>
+      <div class="body">
+        <ul class="rows">
+          <li>Po 22:00 přesouváme zábavu dovnitř.</li>
+          <li>Mazlíčci musí zůstat doma, na mlýně žijí kočky.</li>
+          <li>Žádné konfety. Místo nich klidně sušené lístky květin.</li>
+          <li>Oheň jen v ohništi, stany jen na louce, auta na parkovišti.</li>
+        </ul>
+      </div>
+    </details>
+    <details>
+      <summary><span class="lbl">spaní</span></summary>
+      <div class="body"><p>Většina z vás přespí přímo na mlýně, rozdělení pokojů pošleme. Na louce je místo i pro vlastní stan.</p></div>
+    </details>
+    <details>
+      <summary><span class="lbl">děti</span></summary>
+      <div class="body"><p>Vítáme velké i malé a zkusíme pro ně vymyslet i zábavu. Kolik jich pojede, nám napíšete ve formuláři.</p></div>
+    </details>
+    <details>
+      <summary><span class="lbl">oblečení</span></summary>
+      <div class="body"><p>Hlavně ať je vám příjemně. Na obřad klidně slavnostně, na večer si vezměte něco pohodlného na převlečení a teplou vrstvu, u vody bývá večer zima.</p><p>A kdyby pršelo: podpatky a mokrá tráva nejsou kamarádi.</p></div>
+    </details>
+    <details>
+      <summary><span class="lbl">dary</span></summary>
+      <div class="body"><p>Místo darů budeme rádi za příspěvek na svatbu.</p></div>
+    </details>
+  </div>
+</section>
+
+<div class="line" aria-hidden="true"></div>
+
+<section class="col" aria-labelledby="t-pribeh">
+  <h2 id="t-pribeh">náš příběh</h2>
+  <div class="acc">
+    <details>
+      <summary><span class="lbl">celý příběh, i se štěnicemi</span></summary>
+      <div class="body">
+        <ul class="story">
+          <li><span class="k">kdysi dávno</span>Malá Hanka jezdí na prázdniny do Vidic. Malý Václav bydlí v Miskovicích. Pět kilometrů od sebe a ani jeden o tom druhém netuší.</li>
+          <li><span class="k">potom</span>Společný kurz. Zatím jen kurz.</li>
+          <li><span class="k">20. 8. 2023</span>Další pár, který spojil skauting. Nuda.</li>
+          <li><span class="k">únor 2024</span>Sestěhování do jednoho pokoje na Vinohradech. Oficiálně z lásky, neoficiálně aby Václav při návštěvách ze Strahova nedonesl štěnice.</li>
+          <li><span class="k">podzim 2025</span>Kutná Hora. Víc pokojů a pořád nula štěnic.</li>
+          <li><span class="k">20. 8. 2026</span>Zasnoubení, přesně na den tři roky od začátku. Výročí se teď stačí pamatovat jedno.</li>
+          <li><span class="k">podzim 2026</span>První společné Twilight. Václav to snášel statečně.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</section>
+
+<div class="line" aria-hidden="true"></div>
+
+</main>
+
+<figure class="portrait portrait--end slides" aria-label="Fotky Václava a Hanky">
+  <!-- FOTKY: přidejte libovolný počet <img>, budou se jemně střídat. Ideálně na výšku. -->
+  <img class="on" src="assets/photo-placeholder.webp" alt="Václav a Hanka" loading="lazy">
+  <img src="assets/foto-twilight.webp" alt="Václav u Twilight" loading="lazy">
+  <img src="assets/photo-placeholder.webp" alt="Václav a Hanka" loading="lazy">
+</figure>
+
+<footer>
+  <p class="sign">těšíme se <span class="it">na vás</span></p>
+  <p class="vh" aria-label="Václav a Hanka">V <i>&amp;</i> H</p>
+</footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{rootMargin:'0px 0px -15% 0px'});
+document.querySelectorAll('.line').forEach(l=>io.observe(l));
+
+/* fotky na konci: jemné střídání (stejný rytmus jako jména) */
+(function(){
+  const imgs=[...document.querySelectorAll('.slides img')];
+  if(imgs.length<2||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  let i=0;setInterval(()=>{imgs[i].classList.remove('on');i=(i+1)%imgs.length;imgs[i].classList.add('on');},6000);
+})();
+</script>
 </body>
 </html>

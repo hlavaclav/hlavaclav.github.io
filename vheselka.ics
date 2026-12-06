@@ -5,12 +5,12 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:svatba-2027@vheselka.cz
-DTSTAMP:20260930T000000Z
-DTSTART;VALUE=DATE:20270521
-DTEND;VALUE=DATE:20270523
+DTSTAMP:20261115T000000Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270524
 SUMMARY:Svatba Václava a Hanky
 LOCATION:Paběnický mlýn
-DESCRIPTION:Svatební víkend Václava a Hanky. Více na https://vheselka.cz
+DESCRIPTION:Obřad a oslava v sobotu\, v neděli společná snídaně. Více na https://vheselka.cz
 URL:https://vheselka.cz
 BEGIN:VALARM
 ACTION:DISPLAY
