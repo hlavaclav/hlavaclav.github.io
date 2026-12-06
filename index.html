@@ -217,6 +217,7 @@ summary:focus-visible .lbl{text-decoration:underline;text-decoration-color:var(-
 .cta.send{cursor:pointer;background:transparent;font:inherit;color:var(--accent)}
 .cta.send:disabled{opacity:.5;cursor:wait}
 .thanks{margin-top:2rem}
+.thanks:focus{outline:none}
 .thanks .t1{font-size:clamp(1.6rem,1.3rem + 1vw,2.1rem);font-weight:300;margin-bottom:.4rem}
 .thanks .it{font-family:var(--italic);font-style:italic;color:var(--accent)}
 @media (prefers-reduced-motion:no-preference){
@@ -329,7 +330,7 @@ footer .vh i{margin:0 .14em}
       <p class="muted" id="thanksText"></p>
     </div>
   </details>
-  <p class="note-s">odpovězte prosím do konce ledna</p>
+  <p class="note-s" id="deadline">odpovězte prosím do konce ledna</p>
   <p class="note-s">uložit do kalendáře: <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Svatba%20V%C3%A1clava%20a%20Hanky&amp;dates=20270522/20270524&amp;location=Pab%C4%9Bnick%C3%BD%20ml%C3%BDn&amp;details=Ob%C5%99ad%20a%20oslava%20v%20sobotu%2C%20v%20ned%C4%9Bli%20spole%C4%8Dn%C3%A1%20sn%C3%ADda%C5%88e.%20V%C3%ADce%20na%20https%3A%2F%2Fvheselka.cz" target="_blank" rel="noopener">Google</a> · <a href="vheselka.ics" download="svatba-vaclav-hanka.ics">Apple</a></p>
 </section>
 
@@ -570,7 +571,7 @@ const GFORM = {
       form.hidden=true;
       const t=document.getElementById('thanks');
       document.getElementById('thanksText').textContent=coming?'Odpověď máme. Moc se na vás těšíme.':'Moc děkujeme za odpověď. Budete nám chybět.';
-      t.hidden=false;t.focus();
+      t.hidden=false;t.focus();document.getElementById('deadline').hidden=true;
     }catch(_){
       err.textContent='Odeslání se nepovedlo. Zkontrolujte připojení a zkuste to znovu.';
       btn.disabled=false;btn.textContent='odeslat';
