@@ -231,15 +231,8 @@ summary:focus-visible .lbl{text-decoration:underline;text-decoration-color:var(-
 .hero .rings{display:block;color:var(--accent);margin:0 auto 1rem;width:40px;height:auto}
 .hero .hline{display:block;width:1px;height:clamp(3rem,7vh,4.5rem);margin:0 auto 1.8rem;background:var(--line)}
 .lead{text-wrap:balance}
-footer .vh{margin-top:2.6rem;font-size:clamp(2.2rem,1.8rem + 1.6vw,3rem);letter-spacing:.04em}
-footer .vh i{margin:0 .08em}
-footer .vh .sw{display:inline-grid;justify-items:center}
-footer .vh .w{grid-area:1/1}
-footer .vh .alt{opacity:0}
-@media (prefers-reduced-motion:no-preference){
-  footer .vh .w:not(.alt){animation:nameA 12s 3.5s ease-in-out infinite}
-  footer .vh .alt{animation:nameB 12s 3.5s ease-in-out infinite}
-}
+footer .vh{margin-top:2.6rem;font-size:clamp(2.2rem,1.8rem + 1.6vw,3rem);letter-spacing:0}
+footer .vh i{margin:0 .14em}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -470,7 +463,7 @@ footer .vh .alt{opacity:0}
 
 <footer>
   <p class="sign">těšíme se <span class="it">na vás</span></p>
-  <p class="vh" aria-label="Václav a Hanka, doma Abe a Hadka"><span class="sw" aria-hidden="true"><span class="w">V</span><span class="w alt">A</span></span> <i aria-hidden="true">a</i> <span aria-hidden="true">H</span></p>
+  <p class="vh" aria-label="Václav a Hanka">V<i aria-hidden="true">a</i>H</p>
 </footer>
 
 <script>
