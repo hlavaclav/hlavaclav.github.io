@@ -231,12 +231,15 @@ summary:focus-visible .lbl{text-decoration:underline;text-decoration-color:var(-
 .hero .rings{display:block;color:var(--accent);margin:0 auto 1rem;width:40px;height:auto}
 .hero .hline{display:block;width:1px;height:clamp(3rem,7vh,4.5rem);margin:0 auto 1.8rem;background:var(--line)}
 .lead{text-wrap:balance}
-footer .mirror{margin:3rem auto 0;display:grid;grid-template-columns:1fr auto 1fr;column-gap:.32em;align-items:baseline;font-weight:300;line-height:1.05;font-size:clamp(2.2rem,1.6rem + 2.6vw,3.4rem);letter-spacing:-.02em;color:var(--ink)}
-footer .mirror .l{text-align:right}
-footer .mirror .r{text-align:left}
-footer .mirror i{font-family:var(--italic);font-style:italic;font-weight:400;color:var(--accent);letter-spacing:0}
-footer .mirror .refl{color:#DED6CB}
-footer .mirror .refl b{display:inline-block;font-weight:inherit;transform:rotate(180deg)}
+footer .vh{margin-top:2.6rem;font-size:clamp(2.2rem,1.8rem + 1.6vw,3rem);letter-spacing:.04em}
+footer .vh i{margin:0 .08em}
+footer .vh .sw{display:inline-grid;justify-items:center}
+footer .vh .w{grid-area:1/1}
+footer .vh .alt{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  footer .vh .w:not(.alt){animation:nameA 12s 3.5s ease-in-out infinite}
+  footer .vh .alt{animation:nameB 12s 3.5s ease-in-out infinite}
+}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -467,10 +470,7 @@ footer .mirror .refl b{display:inline-block;font-weight:inherit;transform:rotate
 
 <footer>
   <p class="sign">těšíme se <span class="it">na vás</span></p>
-  <div class="mirror" role="img" aria-label="Václav a Hanka, v odrazu abe a hadka">
-    <span class="l">václav</span><i>a</i><span class="r">hanka</span>
-    <span class="l refl"><b>abe</b></span><i class="refl"><b>a</b></i><span class="r refl"><b>hadka</b></span>
-  </div>
+  <p class="vh" aria-label="Václav a Hanka, doma Abe a Hadka"><span class="sw" aria-hidden="true"><span class="w">V</span><span class="w alt">A</span></span> <i aria-hidden="true">&amp;</i> <span aria-hidden="true">H</span></p>
 </footer>
 
 <script>
