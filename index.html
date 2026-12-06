@@ -279,9 +279,9 @@ footer .vh i{margin:0 .14em}
         <fieldset class="f">
           <legend>kolik vás přijede</legend>
           <div class="counts">
-            <div class="cnt"><span>dospělí a děti od 12 let</span><div class="step"><button type="button" data-d="-1" aria-label="ubrat">−</button><input name="adults" type="number" min="0" max="20" value="1" inputmode="numeric" aria-label="dospělí a děti od 12 let"><button type="button" data-d="1" aria-label="přidat">+</button></div></div>
-            <div class="cnt"><span>děti 3–11 let</span><div class="step"><button type="button" data-d="-1" aria-label="ubrat">−</button><input name="kids" type="number" min="0" max="20" value="0" inputmode="numeric" aria-label="děti 3–11 let"><button type="button" data-d="1" aria-label="přidat">+</button></div></div>
-            <div class="cnt"><span>děti do 3 let</span><div class="step"><button type="button" data-d="-1" aria-label="ubrat">−</button><input name="babies" type="number" min="0" max="20" value="0" inputmode="numeric" aria-label="děti do 3 let"><button type="button" data-d="1" aria-label="přidat">+</button></div></div>
+            <div class="cnt"><span>dospělí a děti od 12 let</span><div class="step"><button type="button" data-d="-1" aria-label="ubrat">−</button><input name="adults" type="number" min="0" max="10" value="1" inputmode="numeric" aria-label="dospělí a děti od 12 let"><button type="button" data-d="1" aria-label="přidat">+</button></div></div>
+            <div class="cnt"><span>děti 3–11 let</span><div class="step"><button type="button" data-d="-1" aria-label="ubrat">−</button><input name="kids" type="number" min="0" max="10" value="0" inputmode="numeric" aria-label="děti 3–11 let"><button type="button" data-d="1" aria-label="přidat">+</button></div></div>
+            <div class="cnt"><span>děti do 3 let</span><div class="step"><button type="button" data-d="-1" aria-label="ubrat">−</button><input name="babies" type="number" min="0" max="10" value="0" inputmode="numeric" aria-label="děti do 3 let"><button type="button" data-d="1" aria-label="přidat">+</button></div></div>
           </div>
         </fieldset>
         <div class="f" id="kidsNote" hidden>
@@ -495,26 +495,36 @@ document.querySelectorAll('.line').forEach(l=>io.observe(l));
    3) action = adresa formuláře, kde „viewform“ nahradíte „formResponse“.
    ===================================================== */
 const GFORM = {
-  action: "https://docs.google.com/forms/d/e/VAS_FORM_ID/formResponse",
+  action: "https://docs.google.com/forms/d/e/1FAIpQLScYVicPCGOJPMvkkfvIdeufggybhDX3IAHO8mvCUMFmqrJTCQ/formResponse",
   fields: {
-    names:    "entry.1000000001",
-    email:    "entry.1000000002",
-    attend:   "entry.1000000003",
-    adults:   "entry.1000000005",
-    kids:     "entry.1000000006",
-    babies:   "entry.1000000007",
-    kidsnote: "entry.1000000008",
-    arrive:   "entry.1000000009",
-    nights:   "entry.1000000010",
-    diet:     "entry.1000000011",
-    message:  "entry.1000000012"
+    names:   "entry.1895407764",
+    email:   "emailAddress",
+    attend:  "entry.571577683",
+    adults:  "entry.1832142517",
+    kids:    "entry.1213029988",
+    babies:  "entry.181434722",
+    arrive:  "entry.1737976971",
+    nights:  "entry.1538182886",
+    diet:    "entry.1856924721",
+    message: "entry.586110215"
+  },
+  // hodnoty z webu → přesné znění možností v Google formuláři
+  map: {
+    "Ano – přijedeme": "ano, přijedeme",
+    "Bohužel ne": "bohužel ne",
+    "V pátek – pomůžu s přípravami": "V pátek a pomůžu s přípravami",
+    "V sobotu": "V sobotu",
+    "Obě noci – pátek i sobota": "Z pátka až do neděle",
+    "Jen z pátku na sobotu": "Z pátka na sobotu",
+    "Ze soboty na neděli": "Ze soboty na neděli",
+    "Nepřespíme – pojedeme domů": "Nebudeme přespávat"
   }
 };
 (function(){
   const form=document.getElementById('rsvpForm'); if(!form) return;
   const yes=document.getElementById('yes'), err=document.getElementById('formErr');
   const kidsNote=document.getElementById('kidsNote');
-  const num=n=>Math.max(0,Math.min(20,parseInt(form.elements[n].value||'0',10)||0));
+  const num=n=>Math.max(0,Math.min(10,parseInt(form.elements[n].value||'0',10)||0));
   const syncKids=()=>{kidsNote.hidden=(num('kids')+num('babies'))===0;};
   form.addEventListener('change',e=>{
     if(e.target.name==='attend') yes.hidden=e.target.value==='Bohužel ne';
@@ -526,7 +536,7 @@ const GFORM = {
     if(['kids','babies','adults'].includes(e.target.name)){e.target.value=num(e.target.name);syncKids();}
   });
   form.querySelectorAll('.step button').forEach(b=>b.addEventListener('click',()=>{
-    const inp=b.parentElement.querySelector('input');inp.value=Math.max(0,Math.min(20,(parseInt(inp.value,10)||0)+ +b.dataset.d));syncKids();
+    const inp=b.parentElement.querySelector('input');inp.value=Math.max(0,Math.min(10,(parseInt(inp.value,10)||0)+ +b.dataset.d));syncKids();
   }));
   // tlačítko „potvrdit účast“ ve hlavičce odkazem #ucast rozbalí formulář
   if(location.hash==='#ucast') document.getElementById('ucast').open=true;
@@ -549,7 +559,9 @@ const GFORM = {
     const skip=coming?[]:['adults','kids','babies','kidsnote','arrive','nights','diet'];
     for(const [k,entry] of Object.entries(GFORM.fields)){
       if(skip.includes(k)) continue;
-      const val=['adults','kids','babies'].includes(k)?String(num(k)):v(k);
+      let val=['adults','kids','babies'].includes(k)?String(Math.min(10,num(k))):v(k);
+      if(GFORM.map[val]) val=GFORM.map[val];
+      if(k==='message'&&coming&&v('kidsnote')) val=('Děti: '+v('kidsnote')+(val?'\n\n'+val:''));
       if(val!=='') body.append(entry,val);
     }
     const btn=document.getElementById('sendBtn');btn.disabled=true;btn.textContent='odesílám…';
