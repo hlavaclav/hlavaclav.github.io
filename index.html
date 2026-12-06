@@ -153,8 +153,8 @@ details[open] summary .lbl::after{transform:rotate(45deg)}
 .hero{min-height:76svh}
 .hero + .line{margin-top:0}
 
-.cta{display:inline-block;margin:.2rem 0 1rem;padding:.55rem 1.4rem;border:1px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:400;transition:background .2s,color .2s}
-.cta:hover{background:var(--ink);color:var(--bg)}
+.cta{display:inline-block;margin:.2rem 0 1rem;padding:.55rem 1.4rem;border:1px solid var(--accent);border-radius:999px;color:var(--accent);text-decoration:none;font-weight:400;transition:background .2s,color .2s}
+.cta:hover{background:var(--accent);color:var(--bg)}
 .tbd{color:var(--accent)}
 .note{margin-top:1rem;font-size:.95rem}
 
@@ -189,7 +189,7 @@ summary:focus-visible .lbl{text-decoration:underline;text-decoration-color:var(-
 .rsvp > summary.cta{display:inline-block;list-style:none;cursor:pointer;padding:.55rem 1.4rem}
 .rsvp > summary.cta::-webkit-details-marker{display:none}
 .rsvp > summary.cta::after{content:none}
-.rsvp[open] > summary.cta{background:var(--ink);color:var(--bg)}
+.rsvp[open] > summary.cta{background:var(--accent);color:var(--bg)}
 #rsvpForm{max-width:24rem;margin:2.2rem auto 0;text-align:center}
 .f{border:0;margin:0 0 1.9rem;padding:0;min-width:0}
 .f > label,.f legend{display:block;width:100%;padding:0;margin:0 0 .5rem;font-size:.86rem;letter-spacing:.12em;color:var(--muted);font-weight:400}
@@ -214,7 +214,7 @@ summary:focus-visible .lbl{text-decoration:underline;text-decoration-color:var(-
 .step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .err{color:var(--accent);min-height:1.4em;margin:0 0 .6rem;font-size:.95rem}
-.cta.send{cursor:pointer;background:transparent;font:inherit;color:var(--ink)}
+.cta.send{cursor:pointer;background:transparent;font:inherit;color:var(--accent)}
 .cta.send:disabled{opacity:.5;cursor:wait}
 .thanks{margin-top:2rem}
 .thanks .t1{font-size:clamp(1.6rem,1.3rem + 1vw,2.1rem);font-weight:300;margin-bottom:.4rem}
