@@ -179,7 +179,7 @@ summary:focus-visible .lbl{text-decoration:underline;text-decoration-color:var(-
 .portrait img{filter:none}
 .slides{display:grid}
 .slides{overflow:hidden}
-.slides img{grid-area:1/1;opacity:0;transition:opacity .5s ease}
+.slides img{grid-area:1/1;opacity:0;transition:opacity .9s ease-in-out}
 .slides img.on{opacity:1}
 
 /* ---------- formulář ---------- */
@@ -464,24 +464,16 @@ summary:focus-visible .lbl{text-decoration:underline;text-decoration-color:var(-
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{rootMargin:'0px 0px -15% 0px'});
 document.querySelectorAll('.line').forEach(l=>io.observe(l));
 
-/* fotky na konci: fotka se objeví, chvíli zůstane, zmizí a objeví se další; běží jen když je vidět */
+/* fotky na konci: čisté prolínání (cross fade); běží jen když je vidět */
 (function(){
   const box=document.querySelector('.slides'); if(!box) return;
   const imgs=[...box.querySelectorAll('img')];
   if(imgs.length<2||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const FADE=500, HOLD=1300, GAP=150;
-  let i=0, running=false, timer=null;
-  const step=()=>{
-    if(!running) return;
-    imgs[i].classList.remove('on');                       // zmizí
-    timer=setTimeout(()=>{
-      i=(i+1)%imgs.length; imgs[i].classList.add('on');   // objeví se další
-      timer=setTimeout(step,FADE+HOLD);
-    },FADE+GAP);
-  };
+  let i=0,t=null;
+  const tick=()=>{imgs[i].classList.remove('on');i=(i+1)%imgs.length;imgs[i].classList.add('on');};
   new IntersectionObserver(es=>es.forEach(e=>{
-    if(e.isIntersecting&&!running){running=true;timer=setTimeout(step,HOLD);}
-    else if(!e.isIntersecting&&running){running=false;clearTimeout(timer);}
+    if(e.isIntersecting&&!t) t=setInterval(tick,2200);
+    else if(!e.isIntersecting&&t){clearInterval(t);t=null;}
   })).observe(box);
 })();
 
