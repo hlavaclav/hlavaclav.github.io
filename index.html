@@ -180,6 +180,46 @@ summary:focus-visible .lbl{text-decoration:underline;text-decoration-color:var(-
 .slides{display:grid}
 .slides img{grid-area:1/1;opacity:0;filter:blur(3px);transition:opacity 1.6s ease-in-out,filter 1.6s ease-in-out}
 .slides img.on{opacity:1;filter:none}
+
+/* ---------- formulář ---------- */
+.rsvp{margin:1rem 0 1.4rem;text-align:center}
+.rsvp > summary.cta{display:inline-block;list-style:none;cursor:pointer;padding:.55rem 1.4rem}
+.rsvp > summary.cta::-webkit-details-marker{display:none}
+.rsvp > summary.cta::after{content:none}
+.rsvp[open] > summary.cta{background:var(--ink);color:var(--bg)}
+#rsvpForm{max-width:24rem;margin:2.2rem auto 0;text-align:center}
+.f{border:0;margin:0 0 1.9rem;padding:0;min-width:0}
+.f > label,.f legend{display:block;width:100%;padding:0;margin:0 0 .5rem;font-size:.86rem;letter-spacing:.12em;color:var(--muted);font-weight:400}
+.f label i,.f legend i{font-style:normal;letter-spacing:.02em;opacity:.8}
+.f small{display:block;margin-top:.4rem;font-size:.85rem;color:var(--muted)}
+#rsvpForm input[type=text],#rsvpForm input[type=email],#rsvpForm textarea{width:100%;font:inherit;font-weight:300;color:var(--ink);text-align:center;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:.4rem .2rem;transition:border-color .2s;-webkit-appearance:none}
+#rsvpForm textarea{resize:vertical;line-height:1.5}
+#rsvpForm input:focus,#rsvpForm textarea:focus{outline:none;border-bottom-color:var(--accent)}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+.pills label{position:relative;cursor:pointer}
+.pills input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.pills span{display:inline-block;padding:.4rem 1rem;border:1px solid var(--line);border-radius:999px;transition:border-color .2s,background .2s,color .2s}
+.pills label:hover span{border-color:var(--muted)}
+.pills input:checked + span{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.pills input:focus-visible + span{outline:1px solid var(--accent);outline-offset:3px}
+.counts{display:grid;gap:.6rem}
+.cnt{display:flex;align-items:center;justify-content:space-between;gap:1rem;text-align:left}
+.step{display:flex;align-items:center;gap:.2rem}
+.step button{width:2rem;height:2rem;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--accent);font:inherit;font-size:1.1rem;line-height:1;cursor:pointer;padding:0}
+.step button:hover{border-color:var(--accent)}
+.step input{width:2.4rem;text-align:center;font:inherit;font-weight:400;border:0;background:transparent;color:var(--ink);-moz-appearance:textfield;padding:0}
+.step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.err{color:var(--accent);min-height:1.4em;margin:0 0 .6rem;font-size:.95rem}
+.cta.send{cursor:pointer;background:transparent;font:inherit;color:var(--ink)}
+.cta.send:disabled{opacity:.5;cursor:wait}
+.thanks{margin-top:2rem}
+.thanks .t1{font-size:clamp(1.6rem,1.3rem + 1vw,2.1rem);font-weight:300;margin-bottom:.4rem}
+.thanks .it{font-family:var(--italic);font-style:italic;color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){
+  .rsvp[open] #rsvpForm{animation:formIn .6s ease-out}
+  @keyframes formIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -199,8 +239,83 @@ summary:focus-visible .lbl{text-decoration:underline;text-decoration-color:var(-
   <h2 id="t-pozvani">pozvání</h2>
   <p class="lead">Budeme rádi, když svatební víkend strávíte s námi.</p>
   <p>Prosíme, dejte nám <b>do konce ledna</b> vědět, jestli přijedete.</p>
-  <!-- ODKAZ: sem vložte veřejný odkaz na Notion formulář -->
-  <p><a class="cta" href="#FORMULAR" target="_blank" rel="noopener">potvrdit účast</a></p>
+  <details class="rsvp" id="ucast">
+    <summary class="cta">potvrdit účast</summary>
+    <form id="rsvpForm" novalidate>
+      <div class="f">
+        <label for="f-name">jméno a příjmení</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="f">
+        <label for="f-email">e-mail</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+        <small>abychom vám mohli napsat, kdyby bylo potřeba něco doladit</small>
+      </div>
+      <fieldset class="f">
+        <legend>přijedete?</legend>
+        <div class="pills">
+          <label><input type="radio" name="attend" value="Ano – přijedeme"><span>ano, přijedeme</span></label>
+          <label><input type="radio" name="attend" value="Bohužel ne"><span>bohužel ne</span></label>
+        </div>
+      </fieldset>
+
+      <div id="yes" hidden>
+        <div class="f">
+          <label for="f-names">jména všech, kdo přijedou</label>
+          <textarea id="f-names" name="names" rows="3"></textarea>
+          <small>včetně dětí; kdo je pozvaný, máte na pozvánce</small>
+        </div>
+        <fieldset class="f">
+          <legend>kolik vás bude</legend>
+          <div class="counts">
+            <div class="cnt"><span>dospělí a děti od 12 let</span><div class="step"><button type="button" data-d="-1" aria-label="ubrat">−</button><input name="adults" type="number" min="0" max="20" value="1" inputmode="numeric" aria-label="dospělí a děti od 12 let"><button type="button" data-d="1" aria-label="přidat">+</button></div></div>
+            <div class="cnt"><span>děti 3–11 let</span><div class="step"><button type="button" data-d="-1" aria-label="ubrat">−</button><input name="kids" type="number" min="0" max="20" value="0" inputmode="numeric" aria-label="děti 3–11 let"><button type="button" data-d="1" aria-label="přidat">+</button></div></div>
+            <div class="cnt"><span>děti do 3 let</span><div class="step"><button type="button" data-d="-1" aria-label="ubrat">−</button><input name="babies" type="number" min="0" max="20" value="0" inputmode="numeric" aria-label="děti do 3 let"><button type="button" data-d="1" aria-label="přidat">+</button></div></div>
+          </div>
+        </fieldset>
+        <div class="f" id="kidsNote" hidden>
+          <label for="f-kidsnote">poznámka k dětem <i>nepovinné</i></label>
+          <input id="f-kidsnote" name="kidsnote" type="text">
+          <small>třeba postýlka nebo co je baví</small>
+        </div>
+        <fieldset class="f">
+          <legend>na jak dlouho</legend>
+          <div class="pills">
+            <label><input type="radio" name="stay" value="Od pátku"><span>od pátku</span></label>
+            <label><input type="radio" name="stay" value="Sobota s přespáním"><span>sobota s přespáním</span></label>
+            <label><input type="radio" name="stay" value="Jen na sobotu"><span>jen na sobotu</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="f">
+          <legend>kde budete spát</legend>
+          <div class="pills">
+            <label><input type="radio" name="sleep" value="Na mlýně"><span>na mlýně</span></label>
+            <label><input type="radio" name="sleep" value="Ve vlastním stanu"><span>ve vlastním stanu</span></label>
+            <label><input type="radio" name="sleep" value="Jedu domů"><span>jedu domů</span></label>
+          </div>
+        </fieldset>
+        <div class="f">
+          <label for="f-diet">jídelní omezení <i>nepovinné</i></label>
+          <textarea id="f-diet" name="diet" rows="2"></textarea>
+          <small>u koho a jaké, např. Jana bezlepkové, Petr bez masa</small>
+        </div>
+      </div>
+
+      <div class="f">
+        <label for="f-msg">vzkaz pro nás <i>nepovinné</i></label>
+        <textarea id="f-msg" name="message" rows="2"></textarea>
+      </div>
+      <!-- past na roboty: lidé ji nevidí -->
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <p class="err" id="formErr" role="alert"></p>
+      <button class="cta send" type="submit" id="sendBtn">odeslat</button>
+    </form>
+    <div class="thanks" id="thanks" hidden tabindex="-1">
+      <p class="t1">děkujeme<span class="it">!</span></p>
+      <p class="muted" id="thanksText"></p>
+    </div>
+  </details>
   <p class="muted">Uložit do <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Svatba%20V%C3%A1clava%20a%20Hanky&amp;dates=20270522/20270524&amp;location=Pab%C4%9Bnick%C3%BD%20ml%C3%BDn&amp;details=Ob%C5%99ad%20a%20oslava%20v%20sobotu%2C%20v%20ned%C4%9Bli%20spole%C4%8Dn%C3%A1%20sn%C3%ADda%C5%88e.%20V%C3%ADce%20na%20https%3A%2F%2Fvheselka.cz" target="_blank" rel="noopener">Google Kalendáře</a> nebo <a href="vheselka.ics" download="svatba-vaclav-hanka.ics">Apple / Outlook</a></p>
 </section>
 
@@ -340,6 +455,86 @@ document.querySelectorAll('.line').forEach(l=>io.observe(l));
   const imgs=[...document.querySelectorAll('.slides img')];
   if(imgs.length<2||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   let i=0;setInterval(()=>{imgs[i].classList.remove('on');i=(i+1)%imgs.length;imgs[i].classList.add('on');},6000);
+})();
+
+/* =====================================================
+   FORMULÁŘ → GOOGLE FORM
+   1) Vytvořte Google Form s otázkami (texty viz níže).
+      U výběrových otázek musí možnosti PŘESNĚ odpovídat hodnotám:
+        přijedete:  „Ano – přijedeme“, „Bohužel ne“
+        na jak dlouho: „Od pátku“, „Sobota s přespáním“, „Jen na sobotu“
+        kde spát:   „Na mlýně“, „Ve vlastním stanu“, „Jedu domů“
+   2) ⋮ → Získat předvyplněný odkaz → vyplnit vše → Získat odkaz.
+      Z odkazu opište čísla entry.XXXX k jednotlivým polím.
+   3) action = adresa formuláře, kde „viewform“ nahradíte „formResponse“.
+   ===================================================== */
+const GFORM = {
+  action: "https://docs.google.com/forms/d/e/VAS_FORM_ID/formResponse",
+  fields: {
+    name:     "entry.1000000001",
+    email:    "entry.1000000002",
+    attend:   "entry.1000000003",
+    names:    "entry.1000000004",
+    adults:   "entry.1000000005",
+    kids:     "entry.1000000006",
+    babies:   "entry.1000000007",
+    kidsnote: "entry.1000000008",
+    stay:     "entry.1000000009",
+    sleep:    "entry.1000000010",
+    diet:     "entry.1000000011",
+    message:  "entry.1000000012"
+  }
+};
+(function(){
+  const form=document.getElementById('rsvpForm'); if(!form) return;
+  const yes=document.getElementById('yes'), err=document.getElementById('formErr');
+  const kidsNote=document.getElementById('kidsNote');
+  const num=n=>Math.max(0,Math.min(20,parseInt(form.elements[n].value||'0',10)||0));
+  const syncKids=()=>{kidsNote.hidden=(num('kids')+num('babies'))===0;};
+  form.addEventListener('change',e=>{
+    if(e.target.name==='attend') yes.hidden=e.target.value!=='Ano – přijedeme';
+    if(['kids','babies','adults'].includes(e.target.name)){e.target.value=num(e.target.name);syncKids();}
+  });
+  form.querySelectorAll('.step button').forEach(b=>b.addEventListener('click',()=>{
+    const inp=b.parentElement.querySelector('input');inp.value=Math.max(0,Math.min(20,(parseInt(inp.value,10)||0)+ +b.dataset.d));syncKids();
+  }));
+  // tlačítko „potvrdit účast“ ve hlavičce odkazem #ucast rozbalí formulář
+  if(location.hash==='#ucast') document.getElementById('ucast').open=true;
+
+  form.addEventListener('submit',async e=>{
+    e.preventDefault(); err.textContent='';
+    const fd=new FormData(form), v=k=>(fd.get(k)||'').toString().trim();
+    if(v('website')) return; // robot
+    if(!v('name')){err.textContent='Doplňte prosím jméno a příjmení.';form.elements.name.focus();return;}
+    if(!/^\S+@\S+\.\S+$/.test(v('email'))){err.textContent='Zkontrolujte prosím e-mail.';form.elements.email.focus();return;}
+    if(!v('attend')){err.textContent='Vyberte prosím, jestli přijedete.';return;}
+    const coming=v('attend')==='Ano – přijedeme';
+    if(coming){
+      if(!v('names')){err.textContent='Napište prosím jména všech, kdo přijedou.';form.elements.names.focus();return;}
+      if(num('adults')+num('kids')+num('babies')===0){err.textContent='Kolik vás bude? Aspoň jeden človíček.';return;}
+      if(!v('stay')){err.textContent='Vyberte prosím, na jak dlouho přijedete.';return;}
+      if(!v('sleep')){err.textContent='Vyberte prosím, kde budete spát.';return;}
+    }
+    if(GFORM.action.includes('VAS_FORM_ID')){err.textContent='Formulář ještě není napojený. Zkuste to prosím za pár dní.';return;}
+    const body=new URLSearchParams();
+    const skip=coming?[]:['names','adults','kids','babies','kidsnote','stay','sleep','diet'];
+    for(const [k,entry] of Object.entries(GFORM.fields)){
+      if(skip.includes(k)) continue;
+      const val=['adults','kids','babies'].includes(k)?String(num(k)):v(k);
+      if(val!=='') body.append(entry,val);
+    }
+    const btn=document.getElementById('sendBtn');btn.disabled=true;btn.textContent='odesílám…';
+    try{
+      await fetch(GFORM.action,{method:'POST',mode:'no-cors',body});
+      form.hidden=true;
+      const t=document.getElementById('thanks');
+      document.getElementById('thanksText').textContent=coming?'Odpověď máme. Moc se na vás těšíme.':'Moc děkujeme za odpověď. Budete nám chybět.';
+      t.hidden=false;t.focus();
+    }catch(_){
+      err.textContent='Odeslání se nepovedlo. Zkontrolujte připojení a zkuste to znovu.';
+      btn.disabled=false;btn.textContent='odeslat';
+    }
+  });
 })();
 </script>
 </body>
