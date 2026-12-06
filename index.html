@@ -182,6 +182,8 @@ summary:focus-visible .lbl{text-decoration:underline;text-decoration-color:var(-
 .slides img.on{opacity:1;filter:none}
 
 /* ---------- formulář ---------- */
+.intro{font-size:.98rem;color:var(--muted);margin:0 0 2rem;line-height:1.55}
+.intro b{color:var(--ink);font-weight:400}
 .rsvp{margin:1rem 0 1.4rem;text-align:center}
 .rsvp > summary.cta{display:inline-block;list-style:none;cursor:pointer;padding:.55rem 1.4rem}
 .rsvp > summary.cta::-webkit-details-marker{display:none}
@@ -220,6 +222,8 @@ summary:focus-visible .lbl{text-decoration:underline;text-decoration-color:var(-
   .rsvp[open] #rsvpForm{animation:formIn .6s ease-out}
   @keyframes formIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 }
+#nightsPills .pick{font-size:.9rem;padding:.4rem 0;border:0;border-radius:0}
+[hidden]{display:none!important}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -242,12 +246,14 @@ summary:focus-visible .lbl{text-decoration:underline;text-decoration-color:var(-
   <details class="rsvp" id="ucast">
     <summary class="cta">potvrdit účast</summary>
     <form id="rsvpForm" novalidate>
+      <p class="intro">Stačí jeden formulář za domácnost, tedy za pár nebo celou rodinu. Když přijedete, zeptáme se ještě na pár věcí: kolik vás bude, kdy přijedete, jestli u nás přespíte a jídelní omezení.</p>
       <div class="f">
-        <label for="f-name">jméno a příjmení</label>
-        <input id="f-name" name="name" type="text" autocomplete="name" required>
+        <label for="f-names">za koho odpovídáte</label>
+        <textarea id="f-names" name="names" rows="2" autocomplete="off"></textarea>
+        <small>Jména všech, za které formulář vyplňujete, včetně dětí.</small>
       </div>
       <div class="f">
-        <label for="f-email">e-mail</label>
+        <label for="f-email">e-mail na vás</label>
         <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
         <small>abychom vám mohli napsat, kdyby bylo potřeba něco doladit</small>
       </div>
@@ -257,16 +263,12 @@ summary:focus-visible .lbl{text-decoration:underline;text-decoration-color:var(-
           <label><input type="radio" name="attend" value="Ano – přijedeme"><span>ano, přijedeme</span></label>
           <label><input type="radio" name="attend" value="Bohužel ne"><span>bohužel ne</span></label>
         </div>
+        <small>Kdyby někdo z vás nemohl, vyplňte prosím formulář zvlášť za ty, kdo přijedou, a za ty, kdo ne.</small>
       </fieldset>
 
       <div id="yes" hidden>
-        <div class="f">
-          <label for="f-names">jména všech, kdo přijedou</label>
-          <textarea id="f-names" name="names" rows="3"></textarea>
-          <small>včetně dětí; kdo je pozvaný, máte na pozvánce</small>
-        </div>
         <fieldset class="f">
-          <legend>kolik vás bude</legend>
+          <legend>kolik vás přijede</legend>
           <div class="counts">
             <div class="cnt"><span>dospělí a děti od 12 let</span><div class="step"><button type="button" data-d="-1" aria-label="ubrat">−</button><input name="adults" type="number" min="0" max="20" value="1" inputmode="numeric" aria-label="dospělí a děti od 12 let"><button type="button" data-d="1" aria-label="přidat">+</button></div></div>
             <div class="cnt"><span>děti 3–11 let</span><div class="step"><button type="button" data-d="-1" aria-label="ubrat">−</button><input name="kids" type="number" min="0" max="20" value="0" inputmode="numeric" aria-label="děti 3–11 let"><button type="button" data-d="1" aria-label="přidat">+</button></div></div>
@@ -279,25 +281,27 @@ summary:focus-visible .lbl{text-decoration:underline;text-decoration-color:var(-
           <small>třeba postýlka nebo co je baví</small>
         </div>
         <fieldset class="f">
-          <legend>na jak dlouho</legend>
+          <legend>kdy přijedete</legend>
           <div class="pills">
-            <label><input type="radio" name="stay" value="Od pátku"><span>od pátku</span></label>
-            <label><input type="radio" name="stay" value="Sobota s přespáním"><span>sobota s přespáním</span></label>
-            <label><input type="radio" name="stay" value="Jen na sobotu"><span>jen na sobotu</span></label>
+            <label><input type="radio" name="arrive" value="V pátek – pomůžu s přípravami"><span>v pátek a pomůžu s přípravami</span></label>
+            <label><input type="radio" name="arrive" value="V sobotu"><span>v sobotu</span></label>
           </div>
         </fieldset>
         <fieldset class="f">
-          <legend>kde budete spát</legend>
-          <div class="pills">
-            <label><input type="radio" name="sleep" value="Na mlýně"><span>na mlýně</span></label>
-            <label><input type="radio" name="sleep" value="Ve vlastním stanu"><span>ve vlastním stanu</span></label>
-            <label><input type="radio" name="sleep" value="Jedu domů"><span>jedu domů</span></label>
+          <legend>přespíte u nás?</legend>
+          <div class="pills" id="nightsPills">
+            <span class="pick muted">nejdřív vyberte, kdy přijedete</span>
+            <label data-when="fri" hidden><input type="radio" name="nights" value="Obě noci – pátek i sobota"><span>obě noci, pátek i sobota</span></label>
+            <label data-when="fri" hidden><input type="radio" name="nights" value="Jen z pátku na sobotu"><span>jen z pátku na sobotu</span></label>
+            <label data-when="sat" hidden><input type="radio" name="nights" value="Ze soboty na neděli"><span>ano, ze soboty na neděli</span></label>
+            <label data-when="any" hidden><input type="radio" name="nights" value="Nepřespíme – pojedeme domů"><span>nepřespíme, pojedeme domů</span></label>
           </div>
+          <small>Místa je na mlýně docela dost. Rodiny s dětmi a příbuzné ubytujeme přednostně uvnitř. Ubytování rozdělíme a dáme vám vědět, jestli budete spát uvnitř, nebo bude potřeba vlastní stan.</small>
         </fieldset>
         <div class="f">
           <label for="f-diet">jídelní omezení <i>nepovinné</i></label>
           <textarea id="f-diet" name="diet" rows="2"></textarea>
-          <small>u koho a jaké, např. Jana bezlepkové, Petr bez masa</small>
+          <small>U koho a jaké, např. Jana bezlepkové, Petr bez masa. Když má každý něco jiného, napište to prosím u každého zvlášť.</small>
         </div>
       </div>
 
@@ -359,7 +363,7 @@ summary:focus-visible .lbl{text-decoration:underline;text-decoration-color:var(-
   <p class="lead muted">Jakkoli to bude, budeme rádi. Vyberete ve formuláři.</p>
   <div class="acc">
     <details>
-      <summary><span class="lbl">od pátku</span></summary>
+      <summary><span class="lbl">od pátku, s přípravami</span></summary>
       <div class="body"><p>Přijedu už v pátek, pomůžu s přípravami a večer budu opékat u ohně.</p></div>
     </details>
     <details>
@@ -391,7 +395,7 @@ summary:focus-visible .lbl{text-decoration:underline;text-decoration-color:var(-
     </details>
     <details>
       <summary><span class="lbl">spaní</span></summary>
-      <div class="body"><p>Většina z vás přespí přímo na mlýně, rozdělení pokojů pošleme. Na louce je místo i pro vlastní stan.</p></div>
+      <div class="body"><p>Místa je na mlýně docela dost a většina z vás v sobotu přespí přímo u nás. Rodiny s dětmi a příbuzné ubytujeme přednostně uvnitř, ostatním dáme vědět, jestli bude potřeba vlastní stan.</p></div>
     </details>
     <details>
       <summary><span class="lbl">děti</span></summary>
@@ -462,8 +466,8 @@ document.querySelectorAll('.line').forEach(l=>io.observe(l));
    1) Vytvořte Google Form s otázkami (texty viz níže).
       U výběrových otázek musí možnosti PŘESNĚ odpovídat hodnotám:
         přijedete:  „Ano – přijedeme“, „Bohužel ne“
-        na jak dlouho: „Od pátku“, „Sobota s přespáním“, „Jen na sobotu“
-        kde spát:   „Na mlýně“, „Ve vlastním stanu“, „Jedu domů“
+        kdy přijedete: „V pátek – pomůžu s přípravami“, „V sobotu“
+        přespání:   „Obě noci – pátek i sobota“, „Jen z pátku na sobotu“, „Ze soboty na neděli“, „Nepřespíme – pojedeme domů“
    2) ⋮ → Získat předvyplněný odkaz → vyplnit vše → Získat odkaz.
       Z odkazu opište čísla entry.XXXX k jednotlivým polím.
    3) action = adresa formuláře, kde „viewform“ nahradíte „formResponse“.
@@ -471,16 +475,15 @@ document.querySelectorAll('.line').forEach(l=>io.observe(l));
 const GFORM = {
   action: "https://docs.google.com/forms/d/e/VAS_FORM_ID/formResponse",
   fields: {
-    name:     "entry.1000000001",
+    names:    "entry.1000000001",
     email:    "entry.1000000002",
     attend:   "entry.1000000003",
-    names:    "entry.1000000004",
     adults:   "entry.1000000005",
     kids:     "entry.1000000006",
     babies:   "entry.1000000007",
     kidsnote: "entry.1000000008",
-    stay:     "entry.1000000009",
-    sleep:    "entry.1000000010",
+    arrive:   "entry.1000000009",
+    nights:   "entry.1000000010",
     diet:     "entry.1000000011",
     message:  "entry.1000000012"
   }
@@ -492,7 +495,12 @@ const GFORM = {
   const num=n=>Math.max(0,Math.min(20,parseInt(form.elements[n].value||'0',10)||0));
   const syncKids=()=>{kidsNote.hidden=(num('kids')+num('babies'))===0;};
   form.addEventListener('change',e=>{
-    if(e.target.name==='attend') yes.hidden=e.target.value!=='Ano – přijedeme';
+    if(e.target.name==='attend') yes.hidden=e.target.value==='Bohužel ne';
+    if(e.target.name==='arrive'){
+      const w=e.target.value.startsWith('V pátek')?'fri':'sat';
+      document.querySelector('#nightsPills .pick').hidden=true;
+      document.querySelectorAll('#nightsPills label').forEach(l=>{const show=l.dataset.when===w||l.dataset.when==='any';l.hidden=!show;if(!show)l.querySelector('input').checked=false;});
+    }
     if(['kids','babies','adults'].includes(e.target.name)){e.target.value=num(e.target.name);syncKids();}
   });
   form.querySelectorAll('.step button').forEach(b=>b.addEventListener('click',()=>{
@@ -505,19 +513,18 @@ const GFORM = {
     e.preventDefault(); err.textContent='';
     const fd=new FormData(form), v=k=>(fd.get(k)||'').toString().trim();
     if(v('website')) return; // robot
-    if(!v('name')){err.textContent='Doplňte prosím jméno a příjmení.';form.elements.name.focus();return;}
+    if(!v('names')){err.textContent='Napište prosím, za koho odpovídáte.';form.elements.names.focus();return;}
     if(!/^\S+@\S+\.\S+$/.test(v('email'))){err.textContent='Zkontrolujte prosím e-mail.';form.elements.email.focus();return;}
     if(!v('attend')){err.textContent='Vyberte prosím, jestli přijedete.';return;}
-    const coming=v('attend')==='Ano – přijedeme';
+    const coming=v('attend')!=='Bohužel ne';
     if(coming){
-      if(!v('names')){err.textContent='Napište prosím jména všech, kdo přijedou.';form.elements.names.focus();return;}
-      if(num('adults')+num('kids')+num('babies')===0){err.textContent='Kolik vás bude? Aspoň jeden človíček.';return;}
-      if(!v('stay')){err.textContent='Vyberte prosím, na jak dlouho přijedete.';return;}
-      if(!v('sleep')){err.textContent='Vyberte prosím, kde budete spát.';return;}
+      if(num('adults')+num('kids')+num('babies')===0){err.textContent='Kolik vás přijede? Aspoň jeden človíček.';return;}
+      if(!v('arrive')){err.textContent='Vyberte prosím, kdy přijedete.';return;}
+      if(!v('nights')){err.textContent='Dejte nám prosím vědět, jestli u nás přespíte.';return;}
     }
     if(GFORM.action.includes('VAS_FORM_ID')){err.textContent='Formulář ještě není napojený. Zkuste to prosím za pár dní.';return;}
     const body=new URLSearchParams();
-    const skip=coming?[]:['names','adults','kids','babies','kidsnote','stay','sleep','diet'];
+    const skip=coming?[]:['adults','kids','babies','kidsnote','arrive','nights','diet'];
     for(const [k,entry] of Object.entries(GFORM.fields)){
       if(skip.includes(k)) continue;
       const val=['adults','kids','babies'].includes(k)?String(num(k)):v(k);
